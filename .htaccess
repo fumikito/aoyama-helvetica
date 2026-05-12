@@ -1,0 +1,33 @@
+# ============================================================
+# AOYAMA CONNECT - Apache 設定
+# さくらのレンタルサーバー想定
+# ============================================================
+
+# .lottie (dotLottie) を明示的に application/zip として返す
+# dotlottie-player が拒否する事故を予防
+AddType application/zip .lottie
+
+# webp / mp4 は最近のApacheなら標準だが、念のため明示
+AddType image/webp .webp
+AddType video/mp4 .mp4
+
+# 文字コード
+AddDefaultCharset UTF-8
+
+# キャッシュ（メディアは長め、html は短め）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp        "access plus 30 days"
+  ExpiresByType image/jpeg        "access plus 30 days"
+  ExpiresByType image/png         "access plus 30 days"
+  ExpiresByType video/mp4         "access plus 30 days"
+  ExpiresByType application/zip   "access plus 7 days"
+  ExpiresByType text/css          "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html         "access plus 5 minutes"
+</IfModule>
+
+# gzip 圧縮（テキスト系のみ。webp/mp4 はすでに圧縮済みなのでスキップ）
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>

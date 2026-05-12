@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+._*
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# Node (将来 wp-scripts などビルド導入したとき用)
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# AfterEffects 自動保存（容量大）
+Adobe After Effects 自動保存/
+*.aep.bak
+
+# webp 化済みなので元 jpg はリポジトリに残さない
+images/tokyo-bg.jpg
+
+# 登壇用の制作指示書（舞台裏 / ネタバレ）
+demo-site-instructions.md
+
+# OS / system
+Thumbs.db
+ehthumbs.db

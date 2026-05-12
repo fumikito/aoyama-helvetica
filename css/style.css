@@ -1,0 +1,138 @@
+/* ============================================================
+   AOYAMA CONNECT — Custom styles
+   Tailwind が苦手な箇所と、craft 感を出すための細かい調整。
+   ============================================================ */
+
+/* Base typography refinement */
+html, body {
+  font-feature-settings: "palt" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  /* Lenis が overflow を制御する */
+  overflow-x: hidden;
+}
+
+/* Hide default scrollbar when Lenis is active */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ============================================================
+   Fade up base state (GSAP が visible にする前の初期状態)
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Services セクションの背景画像（東京の街並み）
+   ============================================================ */
+.services-section {
+  background-image: url('../images/tokyo-bg.webp');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* スクロール時にパララックス感 */
+}
+.services-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 243, 240, 0.78);
+  pointer-events: none;
+}
+/* モバイルは fixed が効かない端末が多いので scroll に切り替え */
+@media (max-width: 768px) {
+  .services-section {
+    background-attachment: scroll;
+  }
+}
+
+/* ============================================================
+   Service card hover
+   ============================================================ */
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(26, 26, 26, 0.15);
+  border-color: #FF4A7A;
+}
+
+/* ============================================================
+   News card — 控えめなホバー
+   ============================================================ */
+.news-card h3 {
+  transition: color 0.3s ease;
+}
+.news-card:hover h3 {
+  color: #FF4A7A;
+}
+
+/* ============================================================
+   dotLottie player — Web Component 用の調整
+   内部の SVG が intrinsic size を持つので、aspect-ratio だけだと
+   高さが引っ張られる。wrapper で縦横比を固定し、player を
+   position:absolute で wrapper にフィットさせる。
+   ============================================================ */
+.lottie-wrap {
+  position: relative;
+  aspect-ratio: 10 / 3;
+  margin: 0 auto;
+}
+.lottie-wrap dotlottie-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ============================================================
+   Section transitions — 各セクションの境界を柔らかく
+   ============================================================ */
+section + section {
+  position: relative;
+}
+
+/* ============================================================
+   Scroll indicator のフェード（hero を抜けたら消す）
+   ============================================================ */
+#hero a[href="#about"] {
+  transition: opacity 0.4s ease;
+}
+
+/* ============================================================
+   Hero overlay の微調整 — 動画の上のオフホワイト
+   ============================================================ */
+#hero video {
+  filter: saturate(0.85) contrast(1.05);
+}
+
+/* ============================================================
+   Mobile: header の mix-blend-difference を弱める
+   ============================================================ */
+@media (max-width: 768px) {
+  header {
+    mix-blend-mode: normal;
+    color: #1a1a1a;
+    background: rgba(245, 243, 240, 0.85);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* ============================================================
+   Selection
+   ============================================================ */
+::selection {
+  background: #FF4A7A;
+  color: #f5f3f0;
+}
